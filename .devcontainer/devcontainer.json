@@ -1,0 +1,62 @@
+{
+  "name": "docker-devcontainer@container",
+  "dockerComposeFile": [
+    "./docker-compose.yml"
+  ],
+  "service": "devcontainer",
+  "remoteUser": "developer",
+  "workspaceFolder": "/home/developer/workspace",
+  "postCreateCommand": "sudo chown -R developer:developer /home/developer/.gnupg && chmod 700 /home/developer/.gnupg",
+  "postStartCommand": "gpgconf --kill gpg-agent || true; rm -f /home/developer/.gnupg/S.gpg-agent*",
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "configureZshAsDefaultShell": false
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "java.jdt.ls.java.home": "/opt/java/openjdk",
+        "java.configuration.updateBuildConfiguration": "automatic",
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+          "source.fixAll.eslint": "explicit"
+        },
+        "dev.containers.shareCredentialHelper": false,
+        "dev.containers.forwardWSLServices": false,
+        "terminal.integrated.env.linux": {
+          "GPG_TTY": "${env:TERM}"
+        }
+      },
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "vmware.vscode-boot-dev-pack",
+        "vscjava.vscode-lombok",
+        "sonarsource.sonarlint-vscode",
+        "editorconfig.editorconfig",
+        "vue.volar",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "k--kato.intellij-idea-keybindings",
+        "cweijan.vscode-mysql-client2",
+        "cucumberopen.cucumber-official",
+        "alexkrechik.cucumberautocomplete",
+        "vscjava.vscode-maven",
+        "formulahendry.code-runner",
+        "mikestead.dotenv",
+        "jebbs.plantuml",
+        "redhat.vscode-xml",
+        "niav.javaserialversionuidcomplete",
+        "tomoki1207.pdf",
+        "ms-vscode-remote.remote-containers",
+        "stephanvs.dot",
+        "github.vscode-github-actions",
+        "cweijan.vscode-office",
+        "cweijan.dbclient-jdbc",
+        "eamodio.gitlens",
+        "ms-vscode.live-server"
+      ]
+    }
+  },
+  "shutdownAction": "stopCompose"
+}

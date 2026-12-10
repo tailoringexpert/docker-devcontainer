@@ -1,0 +1,16 @@
+---
+services:
+  devcontainer:
+    image: ghcr.io/tailoringexpert/devcontainer:latest
+    hostname: devcontainer
+    user: developer
+    command: sleep infinity
+    volumes:
+      - workspace:/home/developer/workspace
+      - m2:/home/developer/.m2
+      - gnupg:/home/developer/.gnupg
+
+volumes:
+  workspace:
+  m2:
+  gnupg:
